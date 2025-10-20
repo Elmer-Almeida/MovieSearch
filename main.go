@@ -8,14 +8,23 @@ import (
 func main() {
 	utils.ShowIntro()
 
+	fmt.Println()
+
 	utils.ScanFile()
+
 	utils.MoviesCount()
 
-	var input string
+	// fmt.Println()
 
-	for input == "" || input == "\n" {
-		input = utils.PromptUserInput()
-		if input == "" || input == "\n" {
+	// utils.PrintMovies()
+
+	fmt.Println()
+
+	var searchTerm string
+
+	for searchTerm == "" || searchTerm == "\n" {
+		searchTerm = utils.PromptUserInput()
+		if searchTerm == "" || searchTerm == "\n" {
 			fmt.Println()
 			fmt.Println("Search term is missing...")
 			fmt.Println()
@@ -24,6 +33,13 @@ func main() {
 
 	fmt.Println()
 
-	movieSearchResults := utils.SearchMovies(input)
-	utils.PrintMovieSearchResults(movieSearchResults)
+	movieSearchResults := utils.SearchMovies(searchTerm)
+
+	fmt.Println()
+
+	utils.PrintMovieSearchResults(searchTerm, movieSearchResults)
+
+	fmt.Println()
+
+	utils.ShowOutro()
 }

@@ -96,15 +96,15 @@ func PrintMovies() {
 }
 
 func MoviesCount() {
-	var moviePreposition, movieGrammar string
+	var movieVerb, movieNoun string
 	if len(Movies) == 1 {
-		moviePreposition = "is"
-		movieGrammar = "movie"
+		movieVerb = "is"
+		movieNoun = "movie"
 	} else {
-		moviePreposition = "are"
-		movieGrammar = "movies"
+		movieVerb = "are"
+		movieNoun = "movies"
 	}
-	fmt.Printf("There %s %d %s.\n", moviePreposition, len(Movies), movieGrammar)
+	fmt.Printf("There %s %d %s scanned.\n", movieVerb, len(Movies), movieNoun)
 }
 
 func GetMovieNameAndYear(movieName string) (title string, err error) {
@@ -129,9 +129,10 @@ func SearchMovies(input string) []Movie {
 
 	for key, movie := range Movies {
 		if strings.Contains(key, input) ||
-			strings.Contains(movie.name, input) ||
-			strings.Contains(movie.genre, input) ||
-			strings.Contains(movie.rating, input) {
+			strings.Contains(strings.ToLower(movie.name), input) ||
+			strings.Contains(strings.ToLower(movie.rating), input) ||
+			strings.Contains(strings.ToLower(movie.genre), input) ||
+			strings.Contains(strings.ToLower(movie.releaseDate), input) {
 			moviesFound = append(moviesFound, movie)
 		}
 	}
@@ -139,20 +140,26 @@ func SearchMovies(input string) []Movie {
 	return moviesFound
 }
 
-func PrintMovieSearchResults(movieSearchResults []Movie) {
-	var resultsPreposition, resultsGrammar string
+func PrintMovieSearchResults(searchTerm string, movieSearchResults []Movie) {
+	var resultsVerb, resultsNoun string
 
 	if len(movieSearchResults) == 1 {
-		resultsPreposition = "is"
-		resultsGrammar = "movie"
+		resultsVerb = "is"
+		resultsNoun = "movie"
 	} else {
-		resultsPreposition = "are"
-		resultsGrammar = "movies"
+		resultsVerb = "are"
+		resultsNoun = "movies"
 	}
 
 	for _, movie := range movieSearchResults {
 		fmt.Println(movie.PrintMovieItem())
 	}
 
-	fmt.Printf("There %s %d %s found.\n", resultsPreposition, len(movieSearchResults), resultsGrammar)
+	fmt.Printf("\nThere %s %d %s found for `%s`.\n", resultsVerb, len(movieSearchResults), resultsNoun, searchTerm)
+}
+
+func ShowOutro() {
+	fmt.Println("****************************")
+	fmt.Println("**   End of MovieSearch   **")
+	fmt.Println("****************************")
 }
