@@ -8,6 +8,9 @@ import (
 func main() {
 	utils.ShowIntro()
 
+	utils.ScanFile()
+	utils.MoviesCount()
+
 	var input string
 
 	for input == "" || input == "\n" {
@@ -18,9 +21,6 @@ func main() {
 			fmt.Println()
 		}
 	}
-
-	utils.ScanFile()
-	utils.MoviesCount()
 
 	fmt.Println()
 
