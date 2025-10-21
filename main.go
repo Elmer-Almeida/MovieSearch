@@ -14,9 +14,9 @@ func main() {
 
 	utils.MoviesCount()
 
-	// fmt.Println()
+	fmt.Println()
 
-	// utils.PrintMovies()
+	utils.PrintMovies()
 
 	fmt.Println()
 

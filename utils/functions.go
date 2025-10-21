@@ -43,7 +43,7 @@ func PrintMoviesKeys() {
 
 func PrintMovies() {
 	for key, movie := range Movies {
-		fmt.Printf("Key: %s - Value: [%s]\n", key, movie.PrintMovieItem())
+		fmt.Printf("Key: %s | Value: %s\n", key, movie.PrintMovieItem())
 	}
 }
 
